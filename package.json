@@ -1,0 +1,13 @@
+{
+  "name": "xauforge",
+  "version": "1.0.0",
+  "description": "XAUFORGE - Platform Analisis XAUUSD Berbasis Data (Kalender USD Realtime, FRED BLS/BEA/Fed, Sinyal Liquidity Sweep Reversal & Chart Multi-Timeframe)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

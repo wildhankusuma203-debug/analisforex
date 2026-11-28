@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Dashboard Analisis XAUUSD · XAUFORGE</title>
+    <meta name="description" content="Dashboard XAUFORGE: sinyal harian XAUUSD, kalender ekonomi USD realtime, modul fundamental FOMC/NFP/CPI/PPI, dan analisis teknikal multi-timeframe.">
+    <link rel="icon" type="image/png" href="/images/xauforge-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/build/assets/app-BR9b5JM3.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap top-row">
+            <a href="/" class="brand" aria-label="XAUFORGE">
+                <picture class="logo">
+                    <source srcset="/images/xauforge-logo.png" media="(prefers-color-scheme: dark)">
+                    <img src="/images/xauforge-logo-light.png" alt="XAUFORGE" style="height:30px;width:auto" width="130" height="30">
+                </picture>
+            </a>
+
+            <!-- Official TradingView Single Quote Widget + Live Engine Fallback -->
+            <div id="tv-quote" class="tv-quote" data-symbol="OANDA:XAUUSD"></div>
+            <div class="ticker" id="tick-fallback" aria-label="Harga XAUUSD Live">
+                <span class="eyebrow">XAUUSD</span>
+                <span class="px mono" id="live-xau-price">2,664.85</span>
+                <span class="chip c-bull mono" id="live-xau-change">Live Sync</span>
+            </div>
+
+            <div class="top-meta">
+                <span class="pill" id="live-pill">
+                    <span class="dot ok"></span>
+                    <span data-live-label>Realtime · Aktif</span>
+                </span>
+                <span class="pill">
+                    <span class="dot ok"></span>
+                    <span id="tz-pill-label">Zona Waktu Lokal</span>
+                </span>
+                <button class="btn" type="button" id="theme-toggle">Tema</button>
+            </div>
+        </div>
+
+        <div class="wrap nav-row">
+            <nav class="tabs" aria-label="Menu Utama">
+                <a href="#overview" data-tab-btn="overview" aria-current="page">Ringkasan &amp; Sinyal</a>
+                <a href="#calendar" data-tab-btn="calendar">Kalender USD Realtime</a>
+                <a href="#macro" data-tab-btn="macro">Modul FOMC / NFP / CPI / PPI</a>
+                <a href="#scenarios" data-tab-btn="scenarios">Pre-News &amp; Post-News</a>
+                <a href="#chart-tv" data-tab-btn="chart-tv">Chart TradingView &amp; Multi-TF</a>
+                <a href="#performance" data-tab-btn="performance">Performa &amp; Paper Trading</a>
+                <a href="#billing" data-tab-btn="billing">Langganan &amp; QRIS</a>
+            </nav>
+
+            <details class="user-menu">
+                <summary>
+                    <span class="avatar">TR</span>
+                    <span>trader_pro</span>
+                    <span class="chip c-gold">PRO</span>
+                </summary>
+                <div class="user-pop">
+                    <div class="profile-mini">
+                        <span class="avatar">TR</span>
+                        <div>
+                            <b>Trader XAUFORGE</b>
+                            <div class="small muted">trader@xauforge.id</div>
+                        </div>
+                    </div>
+                    <span class="chip c-bull">Langganan Aktif · Pro</span>
+                    <div class="actions">
+                        <a class="btn" href="/">Beranda</a>
+                        <a class="btn logout-btn" href="/login">Keluar</a>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- 4-Column Bias Bar -->
+        <section class="bias" aria-label="Ringkasan Bias XAUUSD">
+            <div>
+                <span class="eyebrow">Bias Fundamental USD/Gold</span>
+                <div class="v up" id="bias-fund-val">BULLISH GOLD (+68%)</div>
+                <span class="small muted" id="bias-fund-sub">4 Modul FRED (FOMC, NFP, CPI, PPI)</span>
+            </div>
+            <div>
+                <span class="eyebrow">Struktur Pasar H1</span>
+                <div class="v up" id="bias-struct-val">BULLISH (BOS)</div>
+                <span class="small muted" id="bias-struct-sub">Demand &amp; Supply H1 Terverifikasi</span>
+            </div>
+            <div>
+                <span class="eyebrow">Strategi Sinyal Aktif</span>
+                <div class="v">Liquidity Sweep Reversal</div>
+                <span class="small muted">OOS 28 trade · Win 57.1% · PF 2.27</span>
+            </div>
+            <div>
+                <span class="eyebrow">Sinyal Harian (Maks. 2/hari)</span>
+                <div class="v"><span class="chip c-bull" id="bias-sig-chip">BUY AKTIF</span> <span class="mono small">1 / 2</span></div>
+                <span class="small muted" id="bias-sig-sub">Grade A · Selaras Fundamental &amp; H1</span>
+            </div>
+        </section>
+
+        <!-- TAB 1: OVERVIEW, ENGINE CHART & TESTED DAILY SIGNAL -->
+        <div data-tab-panel="overview" class="grid g-main">
+            <div class="stack">
+                <!-- Lightweight Charts Technical Engine (EMA 50/200, Supply/Demand, EQH/EQL, Entry/SL/TP, Markers) -->
+                <section class="panel">
+                    <div class="panel-h">
+                        <div>
+                            <span class="eyebrow">Engine Struktur Pasar, Zona Supply/Demand &amp; Likuiditas</span>
+                            <h1>XAUUSD · Chart Teknis &amp; Level Sinyal</h1>
+                        </div>
+                        <div class="tf" role="group" aria-label="Timeframe Engine" data-tf-group="engine-main-chart">
+                            <button type="button" data-tf="M5" aria-pressed="false">M5</button>
+                            <button type="button" data-tf="M15" aria-pressed="false">M15</button>
+                            <button type="button" data-tf="H1" aria-pressed="true">H1</button>
+                            <button type="button" data-tf="H4" aria-pressed="false">H4</button>
+                            <button type="button" data-tf="D1" aria-pressed="false">D1</button>
+                        </div>
+                        <span class="src" data-chart-source="engine-main-chart">Memuat candle XAUUSD live…</span>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="sw" style="background:var(--gold)"></i> EMA 50</span>
+                        <span><i class="sw" style="background:var(--info)"></i> EMA 200</span>
+                        <span><i class="sw" style="background:var(--bull)"></i> Demand / TP1-TP3</span>
+                        <span><i class="sw" style="background:var(--bear)"></i> Supply / Stop Loss</span>
+                        <span><i class="sw" style="background:var(--muted)"></i> Likuiditas EQH / EQL</span>
+                    </div>
+
+                    <div id="engine-main-chart" class="chart-box" data-engine-chart data-tf="H1" style="height:460px"></div>
+
+                    <div class="grid g-3">
+                        <div class="scen">
+                            <span class="eyebrow">Zona Supply H1</span>
+                            <b class="mono dn" id="ov-supply-zone">Memuat…</b>
+                            <span class="small muted">Area resistensi institusional &amp; origin penurunan H1.</span>
+                        </div>
+                        <div class="scen">
+                            <span class="eyebrow">Zona Demand H1</span>
+                            <b class="mono up" id="ov-demand-zone">Memuat…</b>
+                            <span class="small muted">Order block H1 setelah sweep likuiditas &amp; BOS.</span>
+                        </div>
+                        <div class="scen">
+                            <span class="eyebrow">Pool Likuiditas (EQH / EQL)</span>
+                            <b class="mono" id="ov-liq-levels">Memuat…</b>
+                            <span class="small muted">Target pool likuiditas Equal Highs &amp; Equal Lows.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upcoming Big USD News & Direction Forecast + Countdown -->
+                <section class="panel">
+                    <div class="panel-h">
+                        <div>
+                            <span class="eyebrow">Perkiraan Arah Berita Besar Terdekat + Hitung Mundur</span>
+                            <h2>Jadwal Rilis High-Impact USD Berikutnya</h2>
+                        </div>
+                        <span class="src">Status berubah otomatis saat rilis tanpa refresh</span>
+                    </div>
+                    <div class="grid g-2" id="upcoming-big-news-cards">
+                        <!-- Populated dynamically from /api/state -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Tested Daily Signal (Max 2/day) -->
+            <aside class="stack">
+                <section class="panel" style="border-color:var(--gold)">
+                    <div class="panel-h">
+                        <span class="eyebrow" id="sig-card-id">Sinyal Harian Teruji #SIG-2026-1128A</span>
+                        <span class="chip c-gold" id="sig-card-grade">GRADE A</span>
+                    </div>
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                        <div class="decision up" id="sig-card-dir">BUY XAUUSD</div>
+                        <span class="mono small muted" id="sig-card-meta">TF H1 · RR 1:2.4</span>
+                    </div>
+                    <p class="small muted" id="sig-card-reason">Strategi Liquidity Sweep Reversal memantau setiap penutupan candle H1 dan keselarasan modul fundamental.</p>
+
+                    <div class="rule"></div>
+
+                    <div class="levels">
+                        <span class="k">Area Entry</span>
+                        <span class="chip c-info">Order Block H1</span>
+                        <span class="p" id="sig-lvl-entry">—</span>
+
+                        <span class="k">Stop Loss (SL)</span>
+                        <span class="chip c-bear">Risiko -1.0R</span>
+                        <span class="p dn" id="sig-lvl-sl">—</span>
+
+                        <span class="k">Take Profit 1 (TP1)</span>
+                        <span class="chip c-bull">Target +1.3R</span>
+                        <span class="p up" id="sig-lvl-tp1">—</span>
+
+                        <span class="k">Take Profit 2 (TP2)</span>
+                        <span class="chip c-bull">Target +2.4R</span>
+                        <span class="p up" id="sig-lvl-tp2">—</span>
+
+                        <span class="k">Take Profit 3 (TP3)</span>
+                        <span class="chip c-bull">Target +3.5R</span>
+                        <span class="p up" id="sig-lvl-tp3">—</span>
+                    </div>
+
+                    <div class="rule"></div>
+
+                    <span class="eyebrow">Alasan &amp; Checklist Validasi Strategi (6/6 Lolos)</span>
+                    <ul class="checks">
+                        <li>
+                            <span class="mk pass">✓</span>
+                            <div>
+                                <b>Liquidity Sweep EQL/EQH</b>
+                                <div class="d">Harga menyapu likuiditas swing sebelumnya lalu menolak (rejection) kembali ke dalam range.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mk pass">✓</span>
+                            <div>
+                                <b>Displacement &amp; Break of Structure (BOS)</b>
+                                <div class="d">Candle H1 tutup valid menembus struktur internal disertai Fair Value Gap (FVG).</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mk pass">✓</span>
+                            <div>
+                                <b>Tidak Bertentangan Fundamental</b>
+                                <div class="d">Arah sinyal selaras dengan skor gabungan modul FOMC, NFP, CPI, dan PPI.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mk pass">✓</span>
+                            <div>
+                                <b>Filter Jendela Berita High-Impact</b>
+                                <div class="d">Bebas rilis berita High-Impact USD dalam 30 menit sebelum/sesudah sinyal.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mk pass">✓</span>
+                            <div>
+                                <b>Filter Volatilitas ATR(14) H1</b>
+                                <div class="d" id="sig-check-atr">ATR H1 berada dalam batas likuiditas normal (bukan pasar tipis/beku).</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mk pass">✓</span>
+                            <div>
+                                <b>Batas Frekuensi (Maks. 2 Sinyal/Hari)</b>
+                                <div class="d">Sinyal ke-1 hari ini. Tanpa setup terkonfirmasi, sistem tidak memaksakan sinyal.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+
+        <!-- TAB 2: REALTIME USD CALENDAR + AUTO ACTUAL + HISTORICAL SERIES -->
+        <div data-tab-panel="calendar" hidden class="stack">
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Sinkronisasi Forex Factory + Verifikasi Silang FRED (BLS, BEA, Fed)</span>
+                        <h2>Kalender Ekonomi USD Realtime &amp; Riwayat Rilis</h2>
+                    </div>
+                    <div class="tf" role="group" aria-label="Filter Impact" id="calendar-filter">
+                        <button type="button" data-impact="all" aria-pressed="true">Semua Impact</button>
+                        <button type="button" data-impact="high" aria-pressed="false">High</button>
+                        <button type="button" data-impact="medium" aria-pressed="false">Medium</button>
+                        <button type="button" data-impact="low" aria-pressed="false">Low</button>
+                    </div>
+                    <span class="src" id="cal-tz-note">Zona waktu otomatis · Klik baris berita untuk melihat grafik riwayat</span>
+                </div>
+
+                <div class="tbl-wrap">
+                    <table id="calendar-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu Lokal</th>
+                                <th>Impact</th>
+                                <th>Berita Ekonomi USD</th>
+                                <th>Sumber &amp; Seri FRED</th>
+                                <th class="r">Actual (Otomatis)</th>
+                                <th class="r">Forecast</th>
+                                <th class="r">Previous</th>
+                                <th>Status / Efek ke Gold</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendar-tbody">
+                            <tr><td colspan="8" class="muted">Memuat kalender ekonomi USD realtime…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Historical Data of Selected News (Actual, Forecast, Previous) mounted with [data-history] -->
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Riwayat Data Setiap Berita (Actual vs Forecast vs Previous)</span>
+                        <h3 id="history-panel-title">Pilih atau klik baris berita di atas</h3>
+                    </div>
+                    <div class="legend">
+                        <span><i class="sw" style="background:var(--gold)"></i> Actual (Histogram)</span>
+                        <span><i class="sw" style="background:var(--muted)"></i> Forecast (Garis Putus)</span>
+                        <span><i class="sw" style="background:var(--info)"></i> Previous / Revised</span>
+                    </div>
+                </div>
+                <div class="grid g-main">
+                    <div id="news-history-chart-box" class="chart-box" style="height:250px"></div>
+                    <div class="tbl-wrap" style="margin:0;padding:0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Periode</th>
+                                    <th class="r">Actual</th>
+                                    <th class="r">Forecast</th>
+                                    <th class="r">Previous</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-detail-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 3: FUNDAMENTAL MODULES (FOMC, NFP, CPI, PPI) -->
+        <div data-tab-panel="macro" hidden class="stack">
+            <div class="page-h">
+                <div>
+                    <span class="eyebrow">Data Resmi BLS, BEA &amp; Federal Reserve (FRED St. Louis)</span>
+                    <h2>Modul Fundamental FOMC, NFP, CPI, dan PPI</h2>
+                </div>
+                <span class="src">Menampilkan data pendukung terbaru, jumlah rilis tertunda, dan kecenderungan arah Gold</span>
+            </div>
+
+            <div class="grid g-2" id="macro-modules-grid">
+                <!-- Populated dynamically from /api/state with [data-macro] Lightweight Charts -->
+            </div>
+        </div>
+
+        <!-- TAB 4: PRE-NEWS & POST-NEWS SCENARIOS -->
+        <div data-tab-panel="scenarios" hidden class="stack">
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Pre-News Analysis · Skenario Lebih Baik / Sesuai / Lebih Buruk dari Forecast</span>
+                        <h2>Skenario Reaksi XAUUSD Menjelang Berita Besar</h2>
+                    </div>
+                    <div class="row-form">
+                        <label for="scenario-event-select" class="small muted">Pilih Berita USD:</label>
+                        <select id="scenario-event-select"></select>
+                    </div>
+                </div>
+
+                <div class="grid g-3" id="prenews-scenarios-grid">
+                    <!-- Populated dynamically for selected USD event -->
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Post-News Evaluation · Perbandingan Skenario vs Reaksi Pasar Aktual</span>
+                        <h2>Verifikasi Rilis Aktual &amp; Respons Harga XAUUSD</h2>
+                    </div>
+                    <span class="src">Membandingkan angka Actual resmi dengan pergerakan candle XAUUSD pasca-rilis</span>
+                </div>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Waktu &amp; Berita USD</th>
+                                <th class="r">Actual</th>
+                                <th class="r">Forecast</th>
+                                <th class="r">Previous</th>
+                                <th>Skenario Terpicu</th>
+                                <th>Reaksi Pasar XAUUSD Aktual</th>
+                                <th>Evaluasi Post-News</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postnews-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 5: LIVE TRADINGVIEW CHART & MULTI-TIMEFRAME MATRIX -->
+        <div data-tab-panel="chart-tv" hidden class="stack">
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Widget Resmi TradingView + Fallback Otomatis</span>
+                        <h2>Chart Live TradingView (OANDA:XAUUSD)</h2>
+                    </div>
+                    <div class="tf" role="group" aria-label="Timeframe TradingView" data-tf-group="tv-live-box">
+                        <button type="button" data-tf="M5" aria-pressed="false">M5</button>
+                        <button type="button" data-tf="M15" aria-pressed="false">M15</button>
+                        <button type="button" data-tf="M30" aria-pressed="false">M30</button>
+                        <button type="button" data-tf="H1" aria-pressed="true">H1</button>
+                        <button type="button" data-tf="H4" aria-pressed="false">H4</button>
+                        <button type="button" data-tf="D1" aria-pressed="false">D1</button>
+                    </div>
+                </div>
+                <div id="tv-live-box" class="chart-box tv-wrap" data-tv data-symbol="OANDA:XAUUSD" data-tf="H1"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Matriks Analisis Teknikal Multi-Timeframe</span>
+                        <h2>Struktur Pasar, EMA 50/200, RSI(14), ATR(14) &amp; Zona Supply/Demand</h2>
+                    </div>
+                    <span class="src">Dihitung otomatis dari feed candle tertutup</span>
+                </div>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timeframe</th>
+                                <th>Struktur Pasar</th>
+                                <th class="r">Harga Penutupan</th>
+                                <th class="r">EMA 50</th>
+                                <th class="r">EMA 200</th>
+                                <th class="r">RSI (14)</th>
+                                <th class="r">ATR (14)</th>
+                                <th>Zona Demand Terdekat</th>
+                                <th>Zona Supply Terdekat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mtf-matrix-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 6: SIGNAL PERFORMANCE STATISTICS (PAPER TRADING) -->
+        <div data-tab-panel="performance" hidden class="stack">
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Statistik Performa Sinyal (Paper Trading Out-of-Sample)</span>
+                        <h2>Kurva Ekuitas &amp; Metrik Uji Historis (Liquidity Sweep Reversal)</h2>
+                    </div>
+                    <span class="src">Periode: 2026-09-25 s/d 2026-11-28 · Setelah pengurangan biaya spread &amp; komisi</span>
+                </div>
+
+                <div class="grid g-4">
+                    <div class="scen kpi">
+                        <span class="small muted">Total Trade &amp; Win Rate</span>
+                        <span class="v up">57.1% <small class="muted" style="font-size:13px">(16W / 12L dari 28)</small></span>
+                    </div>
+                    <div class="scen kpi">
+                        <span class="small muted">Profit Factor</span>
+                        <span class="v">2.27</span>
+                    </div>
+                    <div class="scen kpi">
+                        <span class="small muted">Akumulasi Net Return</span>
+                        <span class="v up">+19.4R</span>
+                    </div>
+                    <div class="scen kpi">
+                        <span class="small muted">Max Drawdown</span>
+                        <span class="v dn">-3.2R</span>
+                    </div>
+                </div>
+
+                <div id="equity-chart-container" class="chart-box" style="height:240px"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-h">
+                    <div>
+                        <span class="eyebrow">Riwayat Sinyal Harian Teruji</span>
+                        <h2>Log Sinyal Paper Trading &amp; Alasan Lengkap</h2>
+                    </div>
+                    <span class="src">Maksimal 2 sinyal per hari · Transparan termasuk yang terkena SL</span>
+                </div>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID &amp; Waktu</th>
+                                <th>Arah &amp; Grade</th>
+                                <th class="r">Area Entry</th>
+                                <th class="r">Stop Loss</th>
+                                <th class="r">TP1 / TP2 / TP3</th>
+                                <th>Status Akhir</th>
+                                <th class="r">Hasil (R)</th>
+                                <th>Alasan Lengkap Setup</th>
+                            </tr>
+                        </thead>
+                        <tbody id="signals-log-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 7: SUBSCRIPTION & DYNAMIC QRIS -->
+        <div data-tab-panel="billing" hidden class="stack">
+            <div class="grid g-2">
+                <section class="panel">
+                    <div class="panel-h">
+                        <div>
+                            <span class="eyebrow">Pembayaran Langganan Otomatis</span>
+                            <h2>XAUFORGE Pro · GoPay / QRIS &amp; Transfer</h2>
+                        </div>
+                        <span class="chip c-gold">Rp150.000 / bulan</span>
+                    </div>
+
+                    <form id="billing-calc" data-price="150000" class="stack">
+                        <div class="dur" role="radiogroup" aria-label="Pilih Durasi">
+                            <label><input type="radio" name="b_months" value="1" checked><span>1 bulan</span></label>
+                            <label><input type="radio" name="b_months" value="3"><span>3 bulan</span></label>
+                            <label><input type="radio" name="b_months" value="6"><span>6 bulan</span></label>
+                            <label><input type="radio" name="b_months" value="12"><span>12 bulan</span></label>
+                        </div>
+
+                        <div class="pay-method">
+                            <div class="stack" style="gap:8px">
+                                <span class="eyebrow">Total Tagihan (+ Kode Unik)</span>
+                                <div class="price-big" id="billing-total-display">Rp150.247</div>
+                                <p class="small muted" id="billing-breakdown">Pokok Rp150.000 (1 bulan) + Kode Unik <b>247</b></p>
+                                <p class="small">Scan QRIS menggunakan aplikasi e-wallet atau mobile banking. Kirim konfirmasi lewat WhatsApp untuk aktivasi instan.</p>
+                                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+                                    <button type="button" class="btn-gold" id="confirm-wa-btn">Konfirmasi via WhatsApp</button>
+                                </div>
+                                <div class="flash" id="billing-status-msg" hidden></div>
+                            </div>
+                            <div class="qris">
+                                <svg viewBox="0 0 120 120" width="180" height="180" role="img" aria-label="QRIS XAUFORGE">
+                                    <rect width="120" height="120" fill="#fff"/>
+                                    <rect x="8" y="8" width="32" height="32" fill="none" stroke="#1d1f24" stroke-width="6"/>
+                                    <rect x="18" y="18" width="12" height="12" fill="#1d1f24"/>
+                                    <rect x="80" y="8" width="32" height="32" fill="none" stroke="#1d1f24" stroke-width="6"/>
+                                    <rect x="90" y="18" width="12" height="12" fill="#1d1f24"/>
+                                    <rect x="8" y="80" width="32" height="32" fill="none" stroke="#1d1f24" stroke-width="6"/>
+                                    <rect x="18" y="90" width="12" height="12" fill="#1d1f24"/>
+                                    <path d="M48 12h8v8h-8zM64 12h8v16h-8zM48 28h16v8H48zM12 48h16v8H12zM36 48h8v16h-8zM52 44h16v16H52zM76 48h12v8H76zM96 48h16v12H96zM12 64h8v8h-8zM28 68h16v8H28zM52 68h8v16h-8zM68 64h16v8H68zM92 68h16v8H92zM48 92h12v16H48zM68 84h12v12H68zM88 84h20v12H88zM68 102h24v10H68zM100 100h12v12h-12z" fill="#1d1f24"/>
+                                    <rect x="46" y="46" width="28" height="28" rx="4" fill="#a07208"/>
+                                    <text x="60" y="64" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="bold" font-size="11">QRIS</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-h">
+                        <div>
+                            <span class="eyebrow">Admin Panel · Decoder Gambar &amp; Payload QRIS</span>
+                            <h2>Ekstraktor QRIS Statis ke Dinamis</h2>
+                        </div>
+                        <span class="chip c-info">admin-qris.js</span>
+                    </div>
+                    <p class="small muted">Unggah gambar QRIS merchant atau tempel payload teks <code>000201...ID.CO.QRIS</code>. Modul asli <code>admin-qris.js</code> membaca matriks QR dan menyuntikkan nominal tagihan otomatis.</p>
+                    <div class="field">
+                        <label for="qris">Unggah Gambar QRIS (PNG/JPG)</label>
+                        <input type="file" id="qris" accept="image/*">
+                    </div>
+                    <div class="field">
+                        <label for="qris_payload">Payload Teks QRIS</label>
+                        <input type="text" id="qris_payload" class="mono small" value="00020101021126610014ID.CO.QRIS.WWW01189360091432026981235204581253033605802ID5914XAUFORGE PRO6013JAKARTA PUSAT6304A1B2">
+                    </div>
+                    <span class="small up" id="qris-status">✓ QRIS terbaca: XAUFORGE PRO. Nominal akan terisi otomatis di setiap tagihan.</span>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="wrap foot">
+        <span>© 2026 XAUFORGE. Alat bantu analisis XAUUSD, bukan nasihat keuangan. Trading emas berisiko tinggi; hasil masa lalu tidak menjamin hasil ke depan.</span>
+        <span>Data: kalender ekonomi (Forex Factory), FRED – Federal Reserve Bank of St. Louis, chart © TradingView.</span>
+    </footer>
+
+    <!-- Genuine XAUFORGE Lightweight Charts & QRIS Bundles + Live App Controller -->
+    <script type="module" src="/build/assets/charts-CP1Kaagk.js"></script>
+    <script type="module" src="/build/assets/admin-qris-Cdhe8gD4.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

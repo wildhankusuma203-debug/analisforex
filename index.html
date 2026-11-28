@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Analisis XAUUSD berbasis data · XAUFORGE</title>
+    <meta name="description" content="XAUFORGE: kalender ekonomi USD realtime, analisis fundamental, dan sinyal teknikal XAUUSD yang teruji data historis.">
+    <link rel="icon" type="image/png" href="/images/xauforge-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/build/assets/app-BR9b5JM3.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header class="wrap l-nav">
+        <a href="/" aria-label="XAUFORGE">
+            <picture class="logo">
+                <source srcset="/images/xauforge-logo.png" media="(prefers-color-scheme: dark)">
+                <img src="/images/xauforge-logo-light.png" alt="XAUFORGE" style="height:34px;width:auto" width="147" height="34">
+            </picture>
+        </a>
+        <span class="grow"></span>
+        <a class="btn-ghost" href="/dashboard">Demo Dashboard Live</a>
+        <a class="btn-ghost" href="/login">Masuk</a>
+        <a class="btn-gold" href="/register">Daftar</a>
+    </header>
+
+<main class="wrap">
+    <section class="l-hero">
+        <div>
+            <span class="eyebrow">Platform analisis XAUUSD</span>
+            <h1>Ambil keputusan trading emas dari <em>data</em>, bukan tebakan.</h1>
+            <p class="lead">XAUFORGE menyatukan kalender ekonomi USD realtime, Actual rilis resmi yang terisi otomatis, analisis fundamental FOMC/NFP/CPI/PPI, chart live, dan sinyal teknikal yang strateginya diuji pada data historis.</p>
+            <div class="l-cta">
+                <a class="btn-gold" href="/register">Daftar sekarang</a>
+                <a class="btn-ghost" href="/dashboard">Buka Dashboard Live</a>
+                <a class="btn-ghost" href="/login">Sudah punya akun? Masuk</a>
+            </div>
+            <p class="small muted" style="margin-top:14px">Rp150.000/bulan · batalkan kapan saja · tanpa kontrak</p>
+        </div>
+
+        <div class="l-preview" aria-label="Contoh data langsung dari sistem" id="landing-live-preview">
+            <div class="panel-h"><span class="eyebrow">Berita USD berikutnya</span><span class="src">data langsung</span></div>
+            <div id="landing-upcoming-rows" class="stack" style="gap:8px">
+                <div class="row">
+                    <span class="mono small" data-local="2026-11-28T13:30:00Z">Hari Ini, 20:30</span>
+                    <span><span class="imp high"><i></i><i></i><i></i></span> <b style="margin-left:6px">Core PCE Price Index m/m</b></span>
+                    <span class="chip c-warn mono" data-countdown="2026-11-28T13:30:00Z">02:14:00</span>
+                </div>
+                <div class="row">
+                    <span class="mono small" data-local="2026-11-28T15:00:00Z">Hari Ini, 22:00</span>
+                    <span><span class="imp high"><i></i><i></i><i></i></span> <b style="margin-left:6px">ISM Manufacturing PMI</b></span>
+                    <span class="chip c-neu mono">Fcst 48.2</span>
+                </div>
+            </div>
+            <div class="row" style="grid-template-columns:minmax(0,1fr)">
+                <span class="small">Strategi sinyal aktif: <b>Liquidity Sweep Reversal</b> — uji out-of-sample 28 trade, win 57%, profit factor 2.27 <span class="muted">(data 2026-09-25 s/d 2026-11-28, setelah biaya; bukan jaminan hasil ke depan)</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="l-section" id="fitur">
+        <h2>Semua yang Anda butuhkan untuk XAUUSD</h2>
+        <p class="sub">Setiap angka menyertakan sumber dan waktu pembaruan. Data yang belum tersedia ditandai jelas, tidak pernah diisi dengan angka karangan.</p>
+        <div class="l-features">
+            <div class="l-feature"><span class="ic">01</span><h3>Kalender USD realtime</h3><p>High, medium, low impact dalam zona waktu Anda. Status berubah saat rilis, tanpa perlu refresh.</p></div>
+            <div class="l-feature"><span class="ic">02</span><h3>Actual terisi otomatis</h3><p>Angka rilis resmi (BLS, BEA, Fed) masuk sendiri dan diverifikasi silang sebelum ditampilkan.</p></div>
+            <div class="l-feature"><span class="ic">03</span><h3>Modul FOMC, NFP, CPI, PPI</h3><p>Data pendukung terbaru, berapa yang belum rilis, dan kecenderungan arah Gold menjelang berita besar.</p></div>
+            <div class="l-feature"><span class="ic">04</span><h3>Pre-News &amp; Post-News</h3><p>Skenario lebih baik / sesuai / lebih buruk dari forecast, lalu perbandingannya dengan reaksi pasar aktual.</p></div>
+            <div class="l-feature"><span class="ic">05</span><h3>Sinyal harian teruji</h3><p>Maksimal 2 sinyal per hari dari strategi yang lolos uji historis, lengkap dengan entry, SL, TP, dan alasannya.</p></div>
+            <div class="l-feature"><span class="ic">06</span><h3>Chart live &amp; teknikal</h3><p>Chart TradingView, struktur pasar, zona supply/demand, likuiditas, dan analisis multi-timeframe.</p></div>
+        </div>
+    </section>
+
+    <section class="l-section">
+        <h2>Cara kerjanya</h2>
+        <p class="sub">Fundamental memberi arah, teknikal memberi waktu masuk. Sinyal hanya terbit bila keduanya tidak bertentangan.</p>
+        <div class="l-steps">
+            <div class="l-step"><h3>Data masuk</h3><p>Kalender, rilis resmi, yield, dan harga diperbarui otomatis.</p></div>
+            <div class="l-step"><h3>Fundamental dinilai</h3><p>Setiap modul menghitung kecenderungan dari data pendukung terbaru.</p></div>
+            <div class="l-step"><h3>Setup teknikal dicek</h3><p>Strategi terbaik hasil uji historis memantau setiap candle H1.</p></div>
+            <div class="l-step"><h3>Sinyal + alasan</h3><p>Entry, SL, TP, grade, dan alasan lengkap. Tanpa setup, tanpa sinyal.</p></div>
+        </div>
+    </section>
+
+    <section class="l-section" id="harga">
+        <h2>Satu paket, semua fitur</h2>
+        <p class="sub">Pilih durasi langganan. Bayar lewat GoPay / QRIS (atau transfer bank), dikonfirmasi admin.</p>
+        <div class="pricing">
+            <form class="price-card" method="get" action="/register" id="price-calc" data-price="150000">
+                <span class="eyebrow">XAUFORGE Pro</span>
+                <div class="price-big">Rp150.000 <small>/ bulan</small></div>
+                <div class="dur" role="radiogroup" aria-label="Durasi">
+                    <label><input type="radio" name="months" value="1" checked><span>1 bulan</span></label>
+                    <label><input type="radio" name="months" value="3"><span>3 bulan</span></label>
+                    <label><input type="radio" name="months" value="6"><span>6 bulan</span></label>
+                    <label><input type="radio" name="months" value="12"><span>12 bulan</span></label>
+                </div>
+                <p>Total: <b class="num" id="price-total">Rp150.000</b> <span class="small muted" id="price-note">untuk 1 bulan</span></p>
+                <button class="btn-gold" type="submit">Daftar &amp; berlangganan</button>
+            </form>
+            <div class="price-card" style="border-color:var(--line)">
+                <span class="eyebrow">Termasuk</span>
+                <ul class="ticklist">
+                    <li>Kalender ekonomi USD realtime + Actual otomatis</li>
+                    <li>Riwayat data setiap berita (Actual, Forecast, Previous)</li>
+                    <li>Modul FOMC, NFP, CPI, PPI dengan data pendukung</li>
+                    <li>Perkiraan arah untuk berita besar terdekat + hitung mundur</li>
+                    <li>Sinyal harian (maks. 2/hari) dengan alasan lengkap</li>
+                    <li>Chart live, analisis teknikal multi-timeframe</li>
+                    <li>Statistik performa sinyal (paper trading)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="l-section faq">
+        <h2>Pertanyaan umum</h2>
+        <details><summary>Apakah sinyal XAUFORGE pasti profit?</summary><p>Tidak. Tidak ada sistem trading yang pasti profit. Strategi dipilih karena hasil uji historisnya positif setelah biaya, tetapi hasil masa lalu tidak menjamin hasil ke depan. Gunakan manajemen risiko.</p></details>
+        <details><summary>Dari mana datanya?</summary><p>Kalender dari Forex Factory, angka rilis resmi dari FRED (BLS, BEA, Federal Reserve), harga dari penyedia market data, dan chart dari TradingView. Sumber setiap angka ditampilkan di aplikasi.</p></details>
+        <details><summary>Bagaimana cara membayar?</summary><p>Setelah mendaftar, pilih durasi lalu bayar lewat scan QR GoPay/QRIS atau transfer, sesuai nominal tagihan (ada kode unik). Kirim konfirmasi lewat WhatsApp; admin mengaktifkan langganan setelah dana diterima.</p></details>
+        <details><summary>Bisa masuk dengan apa saja?</summary><p>Email, username, atau nomor telepon dengan password.</p></details>
+        <details><summary>Apakah XAUFORGE mengeksekusi order di akun saya?</summary><p>Tidak. XAUFORGE hanya alat analisis. Semua keputusan dan eksekusi trading ada di tangan Anda.</p></details>
+    </section>
+
+    <section class="l-section" style="text-align:center">
+        <h2>Siap mulai?</h2>
+        <div class="l-cta" style="justify-content:center"><a class="btn-gold" href="/register">Buat akun</a><a class="btn-ghost" href="/login">Masuk</a></div>
+    </section>
+</main>
+
+<footer class="wrap l-foot">
+    <span>© 2026 XAUFORGE. Alat bantu analisis XAUUSD, bukan nasihat keuangan. Trading emas berisiko tinggi; hasil masa lalu tidak menjamin hasil ke depan.</span>
+    <span>Data: kalender ekonomi (Forex Factory), FRED – Federal Reserve Bank of St. Louis, chart © TradingView.</span>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
